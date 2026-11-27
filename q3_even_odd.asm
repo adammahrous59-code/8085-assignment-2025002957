@@ -1,0 +1,34 @@
+
+; Name: Adam mohamed mahrous khamis
+; Student ID: 2025002957
+; Section: 5
+; Question: Q3 - Count Even and Odd Numbers
+
+LDA 2500H
+MOV C,A
+MVI B,00H
+MVI D,00H
+LXI H,2501H
+
+CHECK: MOV A,C
+ORA A
+JZ DONE
+
+MOV A,M
+ANI 01H
+JNZ ODD
+
+INR B
+JMP NEXT
+
+ODD: INR D
+
+NEXT: INX H
+DCR C
+JMP CHECK
+
+DONE: MOV A,B
+STA 2600H
+MOV A,D
+STA 2601H
+HLT
